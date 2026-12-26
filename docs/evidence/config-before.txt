@@ -1,0 +1,63 @@
+
+# 2026-12-26T11:52:42.642391+00:00
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 config
+name: rikkei-ss17-bai01
+services:
+  elasticsearch:
+    container_name: rikkei-ss17-bai01-elasticsearch
+    environment:
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.0
+    logging:
+      options:
+        max-file: "2"
+        max-size: 10m
+    networks:
+      elastic-network: null
+    volumes:
+      - type: volume
+        source: elasticsearch-data
+        target: /usr/share/elasticsearch/data
+        volume: {}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS --max-time 4 http://localhost:9200/ >/dev/null || exit 1
+      timeout: 5s
+      interval: 10s
+      retries: 12
+      start_period: 30s
+  kibana:
+    container_name: rikkei-ss17-bai01-kibana
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9300
+      NODE_OPTIONS: --max-old-space-size=768
+      SERVER_HOST: 0.0.0.0
+    image: docker.elastic.co/kibana/kibana:7.17.0
+    logging:
+      options:
+        max-file: "2"
+        max-size: 10m
+    networks:
+      elastic-network: null
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+        required: true
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 5601
+        published: "5601"
+        protocol: tcp
+networks:
+  elastic-network:
+    name: rikkei-ss17-bai01_elastic-network
+    driver: bridge
+volumes:
+  elasticsearch-data:
+    name: rikkei-ss17-bai01_elasticsearch-data
+
+[exit=0]

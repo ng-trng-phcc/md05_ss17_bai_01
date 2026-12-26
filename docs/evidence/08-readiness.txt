@@ -1,0 +1,41 @@
+
+# 2026-12-26T12:00:56.922515+00:00
+$ python3 scripts/wait-kibana.py
+Traceback (most recent call last):
+  File "/home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/wait-kibana.py", line 24, in <module>
+    with urllib.request.urlopen("http://" + mapping + "/api/status", timeout=5) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/usr/lib64/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib64/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib64/python3.13/urllib/request.py", line 1360, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/urllib/request.py", line 1335, in do_open
+    r = h.getresponse()
+  File "/usr/lib64/python3.13/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/http/client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+[exit=1]
+
+# 2026-12-26T12:01:21.599611+00:00
+$ python3 scripts/wait-kibana.py
+Attempt 1: HTTP 200, version=7.17.0, overall={'since': '2026-12-26T12:01:21.879Z', 'state': 'green', 'title': 'Green', 'nickname': 'Looking good', 'icon': 'success', 'uiColor': 'secondary'}
+Kibana readiness: PASS
+
+[exit=0]

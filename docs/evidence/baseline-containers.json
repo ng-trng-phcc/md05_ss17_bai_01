@@ -1,0 +1,32 @@
+[
+  {
+    "ID": "4d88d7b05156",
+    "Names": "rikkei-ss15-bai01-prometheus",
+    "Image": "prom/prometheus:v3.5.0",
+    "Status": "Up 2 minutes"
+  },
+  {
+    "ID": "dce22aba8cd4",
+    "Names": "rikkei-ss15-bai01-grafana",
+    "Image": "grafana/grafana:12.1.0",
+    "Status": "Up 2 minutes"
+  },
+  {
+    "ID": "0562d3b917a1",
+    "Names": "rikkei-ss11-bai01-frontend",
+    "Image": "rikkei-ss11-bai01-frontend",
+    "Status": "Up About a minute"
+  },
+  {
+    "ID": "a822cce01dc3",
+    "Names": "rikkei-ss11-bai01-nginx",
+    "Image": "nginx:1.30.9-alpine",
+    "Status": "Up 24 minutes"
+  },
+  {
+    "ID": "b40ab946e712",
+    "Names": "mam-flash-mssql",
+    "Image": "mcr.microsoft.com/mssql/server:2022-latest",
+    "Status": "Up 25 minutes"
+  }
+]

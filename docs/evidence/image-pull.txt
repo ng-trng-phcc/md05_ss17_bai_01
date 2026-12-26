@@ -1,0 +1,428 @@
+
+# 2026-12-26T11:51:08.415167+00:00
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 pull
+ Image docker.elastic.co/kibana/kibana:7.17.0 Pulling 
+ Image docker.elastic.co/elasticsearch/elasticsearch:7.17.0 Pulling 
+ 809bad021940 Pulling fs layer 0B
+ 0a52c765ddf9 Pulling fs layer 0B
+ 26a8549808b3 Pulling fs layer 0B
+ c661c71060f1 Pulling fs layer 0B
+ ebbd7ea0f154 Pulling fs layer 0B
+ e8b1fd20977a Pulling fs layer 0B
+ 78aa3045a780 Pulling fs layer 0B
+ 5509c66c2605 Pulling fs layer 0B
+ eb0dfc8a58c4 Pulling fs layer 0B
+ c0715853a271 Pulling fs layer 0B
+ 268c776c0218 Pulling fs layer 0B
+ be9c634498b1 Pulling fs layer 0B
+ eff63fa57d26 Pulling fs layer 0B
+ c661c71060f1 Pulling fs layer 0B
+ 9958bb1703a1 Pulling fs layer 0B
+ ece583f2db06 Pulling fs layer 0B
+ aa5eef34e4ab Pulling fs layer 0B
+ cdbad67ce350 Pulling fs layer 0B
+ 9b97d3778e89 Pulling fs layer 0B
+ a84640b8c73b Pulling fs layer 0B
+ 75dda725ba6b Pulling fs layer 0B
+ 65f516cc091e Pulling fs layer 0B
+ 0a52c765ddf9 Downloading 4.973kB
+ 0a52c765ddf9 Download complete 0B
+ 809bad021940 Download complete 0B
+ 26a8549808b3 Download complete 0B
+ c661c71060f1 Downloading 3.146MB
+ c661c71060f1 Downloading 3.146MB
+ ebbd7ea0f154 Download complete 0B
+ c661c71060f1 Downloading 12.58MB
+ c661c71060f1 Downloading 12.58MB
+ c661c71060f1 Downloading 23.07MB
+ c661c71060f1 Downloading 23.07MB
+ c661c71060f1 Downloading 29.36MB
+ c661c71060f1 Downloading 29.36MB
+ e8b1fd20977a Downloading 1.049MB
+ c661c71060f1 Download complete 0B
+ c661c71060f1 Download complete 0B
+ c661c71060f1 Extracting 1B
+ c661c71060f1 Extracting 1B
+ c661c71060f1 Extracting 1B
+ e8b1fd20977a Downloading 4.194MB
+ c661c71060f1 Extracting 1B
+ c661c71060f1 Extracting 1B
+ 5509c66c2605 Downloading 10.16kB
+ e8b1fd20977a Downloading 6.291MB
+ c661c71060f1 Extracting 1B
+ c661c71060f1 Extracting 1B
+ 5509c66c2605 Download complete 0B
+ e8b1fd20977a Downloading 9.437MB
+ c661c71060f1 Extracting 1B
+ c661c71060f1 Extracting 1B
+ e8b1fd20977a Downloading 12.15MB
+ c661c71060f1 Extracting 1B
+ e8b1fd20977a Download complete 0B
+ c661c71060f1 Extracting 1B
+ c661c71060f1 Extracting 1B
+ c661c71060f1 Extracting 1B
+ c661c71060f1 Extracting 1B
+ c661c71060f1 Pull complete 0B
+ e8b1fd20977a Extracting 1B
+ c0715853a271 Download complete 0B
+ e8b1fd20977a Extracting 1B
+ e8b1fd20977a Extracting 1B
+ e8b1fd20977a Extracting 1B
+ 5509c66c2605 Pull complete 0B
+ e8b1fd20977a Pull complete 0B
+ 78aa3045a780 Downloading 1.049MB
+ 78aa3045a780 Downloading 1.049MB
+ eb0dfc8a58c4 Download complete 0B
+ eb0dfc8a58c4 Pull complete 0B
+ 78aa3045a780 Downloading 4.194MB
+ 78aa3045a780 Downloading 4.194MB
+ 78aa3045a780 Downloading 4.194MB
+ 78aa3045a780 Downloading 4.194MB
+ 78aa3045a780 Downloading 9.437MB
+ 78aa3045a780 Downloading 9.437MB
+ 78aa3045a780 Downloading 11.53MB
+ 78aa3045a780 Downloading 12.58MB
+ be9c634498b1 Downloading 419B
+ be9c634498b1 Download complete 0B
+ 78aa3045a780 Downloading 13.63MB
+ 78aa3045a780 Downloading 13.63MB
+ 78aa3045a780 Downloading 14.68MB
+ 268c776c0218 Downloading 2.097MB
+ 78aa3045a780 Downloading 15.73MB
+ 268c776c0218 Downloading 2.097MB
+ 268c776c0218 Downloading 3.146MB
+ 78aa3045a780 Downloading 15.73MB
+ 268c776c0218 Downloading 3.146MB
+ 78aa3045a780 Downloading 15.73MB
+ 268c776c0218 Downloading 5.243MB
+ 78aa3045a780 Downloading 17.83MB
+ 268c776c0218 Downloading 5.243MB
+ 78aa3045a780 Downloading 17.83MB
+ 78aa3045a780 Downloading 18.87MB
+ 268c776c0218 Downloading 5.243MB
+ 268c776c0218 Downloading 6.291MB
+ 78aa3045a780 Downloading 18.87MB
+ 268c776c0218 Downloading 7.34MB
+ 78aa3045a780 Downloading 19.92MB
+ 268c776c0218 Downloading 9.437MB
+ 78aa3045a780 Downloading 19.92MB
+ 268c776c0218 Downloading 10.49MB
+ 78aa3045a780 Downloading 20.97MB
+ 78aa3045a780 Downloading 20.97MB
+ 268c776c0218 Downloading 10.49MB
+ 78aa3045a780 Downloading 22.02MB
+ 268c776c0218 Downloading 11.53MB
+ 268c776c0218 Downloading 14.68MB
+ 78aa3045a780 Downloading 23.07MB
+ 78aa3045a780 Downloading 24.12MB
+ 268c776c0218 Download complete 0B
+ eff63fa57d26 Download complete 0B
+ 78aa3045a780 Downloading 26.21MB
+ 268c776c0218 Extracting 1B
+ 78aa3045a780 Downloading 27.26MB
+ 26a8549808b3 Pull complete 0B
+ 268c776c0218 Pull complete 0B
+ 78aa3045a780 Downloading 29.36MB
+ 78aa3045a780 Downloading 30.41MB
+ 78aa3045a780 Downloading 32.51MB
+ 78aa3045a780 Downloading 35.65MB
+ 78aa3045a780 Downloading 37.75MB
+ 9958bb1703a1 Downloading 211.3kB
+ 78aa3045a780 Downloading 40.89MB
+ 9958bb1703a1 Download complete 0B
+ 78aa3045a780 Downloading 44.04MB
+ 78aa3045a780 Downloading 47.19MB
+ ece583f2db06 Downloading 421B
+ 78aa3045a780 Downloading 51.38MB
+ ece583f2db06 Download complete 0B
+ 78aa3045a780 Downloading 55.57MB
+ 78aa3045a780 Downloading 59.77MB
+ 78aa3045a780 Downloading 65.01MB
+ 78aa3045a780 Downloading 70.25MB
+ aa5eef34e4ab Download complete 0B
+ 78aa3045a780 Downloading 76.55MB
+ 78aa3045a780 Downloading 82.84MB
+ 78aa3045a780 Downloading 90.18MB
+ 78aa3045a780 Downloading 98.57MB
+ 78aa3045a780 Downloading 107MB
+ a84640b8c73b Downloading 1.049MB
+ 78aa3045a780 Downloading 115.3MB
+ a84640b8c73b Downloading 1.049MB
+ 78aa3045a780 Downloading 123.7MB
+ a84640b8c73b Downloading 4.194MB
+ 78aa3045a780 Downloading 131.1MB
+ a84640b8c73b Downloading 6.291MB
+ 78aa3045a780 Downloading 138.4MB
+ a84640b8c73b Downloading 8.389MB
+ 78aa3045a780 Downloading 147.8MB
+ a84640b8c73b Downloading 10.49MB
+ 78aa3045a780 Downloading 156.2MB
+ a84640b8c73b Downloading 13.63MB
+ 78aa3045a780 Downloading 163.6MB
+ a84640b8c73b Downloading 15.73MB
+ cdbad67ce350 Downloading 1.049MB
+ 78aa3045a780 Downloading 169.9MB
+ cdbad67ce350 Downloading 1.049MB
+ a84640b8c73b Downloading 17.83MB
+ 78aa3045a780 Downloading 180.4MB
+ a84640b8c73b Downloading 19.92MB
+ cdbad67ce350 Downloading 2.097MB
+ 78aa3045a780 Downloading 189.8MB
+ a84640b8c73b Downloading 22.02MB
+ cdbad67ce350 Downloading 3.146MB
+ 78aa3045a780 Downloading 201.3MB
+ 78aa3045a780 Downloading 208.7MB
+ a84640b8c73b Downloading 23.07MB
+ cdbad67ce350 Downloading 6.291MB
+ a84640b8c73b Downloading 25.17MB
+ 78aa3045a780 Downloading 219.2MB
+ cdbad67ce350 Download complete 0B
+ a84640b8c73b Downloading 28.31MB
+ 78aa3045a780 Downloading 229.6MB
+ cdbad67ce350 Extracting 1B
+ a84640b8c73b Downloading 34.6MB
+ 78aa3045a780 Downloading 236.2MB
+ cdbad67ce350 Extracting 1B
+ a84640b8c73b Downloading 38.8MB
+ 78aa3045a780 Downloading 244.3MB
+ cdbad67ce350 Extracting 1B
+ a84640b8c73b Downloading 45.09MB
+ 78aa3045a780 Downloading 251.7MB
+ cdbad67ce350 Extracting 1B
+ a84640b8c73b Downloading 47.19MB
+ 78aa3045a780 Downloading 261.1MB
+ cdbad67ce350 Pull complete 0B
+ a84640b8c73b Downloading 48.23MB
+ 78aa3045a780 Downloading 271.6MB
+ a84640b8c73b Downloading 51.38MB
+ 78aa3045a780 Downloading 282.1MB
+ a84640b8c73b Downloading 52.43MB
+ 78aa3045a780 Downloading 292.6MB
+ 9b97d3778e89 Download complete 0B
+ a84640b8c73b Downloading 56.62MB
+ 78aa3045a780 Downloading 303MB
+ 9b97d3778e89 Extracting 1B
+ a84640b8c73b Downloading 58.72MB
+ 78aa3045a780 Downloading 312.5MB
+ 9b97d3778e89 Pull complete 0B
+ a84640b8c73b Downloading 60.82MB
+ 78aa3045a780 Downloading 323MB
+ a84640b8c73b Downloading 63.96MB
+ a84640b8c73b Downloading 72.35MB
+ a84640b8c73b Downloading 83.89MB
+ a84640b8c73b Downloading 95.42MB
+ a84640b8c73b Downloading 108MB
+ 65f516cc091e Downloading 2.155kB
+ a84640b8c73b Downloading 116.4MB
+ 65f516cc091e Downloading 2.155kB
+ a84640b8c73b Downloading 127.7MB
+ 65f516cc091e Downloading 2.155kB
+ a84640b8c73b Downloading 131.1MB
+ 65f516cc091e Downloading 2.155kB
+ a84640b8c73b Downloading 142.6MB
+ 75dda725ba6b Downloading 10.16kB
+ 65f516cc091e Downloading 2.155kB
+ a84640b8c73b Downloading 147.8MB
+ 75dda725ba6b Downloading 10.16kB
+ 65f516cc091e Downloading 2.155kB
+ 65f516cc091e Downloading 2.155kB
+ a84640b8c73b Downloading 162.5MB
+ 75dda725ba6b Downloading 10.16kB
+ a84640b8c73b Downloading 165.7MB
+ 75dda725ba6b Download complete 0B
+ 65f516cc091e Download complete 0B
+ 78aa3045a780 Download complete 0B
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 177.2MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 183.5MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 194MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 203.4MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 213.9MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 222.3MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 233.8MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 245.4MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 250.6MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 263.2MB
+ 78aa3045a780 Extracting 1B
+ a84640b8c73b Downloading 273.7MB
+ 78aa3045a780 Extracting 2B
+ a84640b8c73b Downloading 278.9MB
+ 78aa3045a780 Extracting 2B
+ a84640b8c73b Downloading 286.3MB
+ 78aa3045a780 Extracting 2B
+ a84640b8c73b Downloading 293.6MB
+ 78aa3045a780 Extracting 2B
+ a84640b8c73b Downloading 306.2MB
+ 78aa3045a780 Extracting 2B
+ a84640b8c73b Downloading 316.7MB
+ 78aa3045a780 Extracting 2B
+ a84640b8c73b Downloading 326.1MB
+ 78aa3045a780 Extracting 2B
+ a84640b8c73b Downloading 337.6MB
+ 78aa3045a780 Extracting 2B
+ 78aa3045a780 Extracting 2B
+ 78aa3045a780 Extracting 2B
+ 78aa3045a780 Extracting 3B
+ 78aa3045a780 Extracting 3B
+ 78aa3045a780 Extracting 3B
+ 78aa3045a780 Extracting 3B
+ 78aa3045a780 Extracting 3B
+ 78aa3045a780 Extracting 3B
+ 78aa3045a780 Extracting 3B
+ 78aa3045a780 Extracting 3B
+ a84640b8c73b Download complete 0B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 3B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 1B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 4B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 2B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 3B
+ 78aa3045a780 Extracting 5B
+ a84640b8c73b Extracting 3B
+ 78aa3045a780 Extracting 6B
+ a84640b8c73b Extracting 3B
+ 78aa3045a780 Extracting 6B
+ a84640b8c73b Extracting 3B
+ 78aa3045a780 Extracting 6B
+ a84640b8c73b Extracting 3B
+ 78aa3045a780 Extracting 6B
+ a84640b8c73b Extracting 3B
+ 78aa3045a780 Extracting 6B
+ a84640b8c73b Extracting 3B
+ 78aa3045a780 Extracting 6B
+ a84640b8c73b Extracting 3B
+ 78aa3045a780 Extracting 6B
+ 75dda725ba6b Pull complete 0B
+ 65f516cc091e Pull complete 0B
+ a84640b8c73b Pull complete 0B
+ 78aa3045a780 Extracting 6B
+ 9958bb1703a1 Pull complete 0B
+ ece583f2db06 Pull complete 0B
+ 78aa3045a780 Extracting 6B
+ aa5eef34e4ab Pull complete 0B
+ Image docker.elastic.co/elasticsearch/elasticsearch:7.17.0 Pulled 
+ 78aa3045a780 Extracting 6B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 7B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 8B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 9B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 10B
+ 78aa3045a780 Extracting 11B
+ 78aa3045a780 Extracting 11B
+ 78aa3045a780 Extracting 11B
+ 78aa3045a780 Extracting 11B
+ 78aa3045a780 Extracting 11B
+ 78aa3045a780 Extracting 11B
+ 78aa3045a780 Extracting 11B
+ 78aa3045a780 Extracting 11B
+ 78aa3045a780 Extracting 11B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 12B
+ 78aa3045a780 Extracting 13B
+ 78aa3045a780 Extracting 13B
+ 78aa3045a780 Extracting 13B
+ 78aa3045a780 Extracting 13B
+ 78aa3045a780 Extracting 13B
+ 78aa3045a780 Extracting 13B
+ 78aa3045a780 Extracting 13B
+ c0715853a271 Extracting 1B
+ 78aa3045a780 Pull complete 0B
+ ebbd7ea0f154 Pull complete 0B
+ c0715853a271 Pull complete 0B
+ 0a52c765ddf9 Pull complete 0B
+ 809bad021940 Pull complete 0B
+ be9c634498b1 Pull complete 0B
+ eff63fa57d26 Pull complete 0B
+ Image docker.elastic.co/kibana/kibana:7.17.0 Pulled 
+
+[exit=0]

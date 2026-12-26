@@ -1,0 +1,51 @@
+name: rikkei-ss17-bai01
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.0
+    container_name: rikkei-ss17-bai01-elasticsearch
+    environment:
+      discovery.type: "single-node"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+      # Bundled JDK 17.0.1 crashes on this rootless cgroup-v2 host.
+      # Documented JVM switch, local lab only; explicit heap remains mandatory.
+      JDK_JAVA_OPTIONS: "-XX:-UseContainerSupport"
+      xpack.security.enabled: "false"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - elastic-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS --max-time 4 http://localhost:9200/ >/dev/null || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "2"
+  kibana:
+    image: docker.elastic.co/kibana/kibana:7.17.0
+    container_name: rikkei-ss17-bai01-kibana
+    environment:
+      SERVER_HOST: "0.0.0.0"
+      ELASTICSEARCH_HOSTS: "http://elasticsearch:9200"
+      NODE_OPTIONS: "--max-old-space-size=768"
+    ports:
+      - "127.0.0.1:${KIBANA_HOST_PORT:-5601}:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks:
+      - elastic-network
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "2"
+networks:
+  elastic-network:
+    driver: bridge
+volumes:
+  elasticsearch-data:

@@ -1,0 +1,78 @@
+
+# 2026-12-26T12:03:54.479587+00:00
+$ agent-browser --session ss17-0a9d7f1c4f4b read
+D
+
+- Dev Tools
+
+ConsoleSearch ProfilerGrok Debugger
+
+Painless Lab
+
+Beta
+
+# Console
+
+HistorySettingsHelp
+
+405 - Method Not Allowed
+
+41 ms
+
+Dev Tools Console
+
+Press Enter to start editing.
+
+When you’re done, press Escape to stop editing.
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+GET rikkei-ss17-bai01-demo-logs/_searchGET _search
+
+{
+
+"query": {
+
+"match_all": {}
+
+}
+
+}
+
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+Dev Tools Console output
+
+1
+
+2
+
+3
+
+4
+
+5
+
+{
+
+"error" : "Incorrect HTTP method for uri [/rikkei-ss17-bai01-demo-logs/_searchGET
+
+?pretty=true] and method [GET], allowed: [POST]",
+
+"status" : 405
+
+}
+
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+[exit=0]

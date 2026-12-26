@@ -1,0 +1,14 @@
+
+# 2026-12-26T12:00:37.782017+00:00
+$ bash -c 'grep -n -A7 "kibana:" docker-compose.yml; bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 config -q'
+29:  kibana:
+30:    image: docker.elastic.co/kibana/kibana:7.17.0
+31-    container_name: rikkei-ss17-bai01-kibana
+32-    environment:
+33-      SERVER_HOST: "0.0.0.0"
+34-      ELASTICSEARCH_HOSTS: "http://elasticsearch:9200"
+35-      NODE_OPTIONS: "--max-old-space-size=768"
+36-    ports:
+37-      - "127.0.0.1:${KIBANA_HOST_PORT:-5601}:5601"
+
+[exit=0]

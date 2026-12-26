@@ -1,0 +1,85 @@
+SS17 / Exercise 01 — lệnh thực sự đã thực thi (thứ tự thời gian)
+Host: openSUSE Tumbleweed; shell access giới hạn assignment Compose qua Docker rootless socket.
+Không chứa token, credentials, shell history ngoài assignment hoặc lệnh ví dụ chưa chạy.
+Giờ output của một số command được chuẩn hóa UTC; host date preflight là 2026-12-26 +07:00.
+
+01. PRE-FLIGHT (đã thực thi; `scripts/preflight.py` đọc credential status, không in token)
+$ python3 scripts/preflight.py
+Thực tế: `/etc/os-release`, `uname`, `git --version`, `gh --version`, `gh api user`, Docker context/version/info/Compose,
+`free -h/-b`, `df`, `uptime`, `docker ps/stats/network ls/volume ls`, `ss -ltnp`,
+`/usr/sbin/sysctl vm.max_map_count`, `/proc/pressure/memory`, `virsh -c qemu:///system list --all`,
+`gh repo view ng-trng-phcc/md05_ss17_bai_01`.
+Result: account `ng-trng-phcc`; repo not found; rootless socket `/run/user/1000/docker.sock`;
+Compose 5.8.0; RAM/disk/kernel details trong `docs/evidence/preflight.txt`.
+
+02. PULL IMAGES CHÍNH THỨC (thành công; actual digest trong report)
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 pull
+
+03. VALIDATE CONFIG BAN ĐẦU (syntax PASS; URL sai vẫn cố ý 9300)
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 config
+$ cat docs/legacy/docker-compose.yml
+
+04. LẦN KHỞI ĐỘNG ĐẦU BẮT GẶP LỖI JDK/CGROUP THẬT (ES exit 1; Kibana chưa start)
+$ bash scripts/start-faulty-stack.sh
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 logs --no-color --tail=160 elasticsearch
+$ bash scripts/docker-lab.sh inspect --format '{{.Name}} ID={{.Id}} State={{json .State}} Mounts={{json .Mounts}}' rikkei-ss17-bai01-elasticsearch rikkei-ss17-bai01-kibana
+$ bash scripts/docker-lab.sh run --rm --network none --name rikkei-ss17-bai01-jdk-probe -e JDK_JAVA_OPTIONS=-XX:-UseContainerSupport --entrypoint /bin/bash docker.elastic.co/elasticsearch/elasticsearch:7.17.0 -c 'bin/elasticsearch --version; /usr/share/elasticsearch/jdk/bin/java -XshowSettings:system -version'
+
+05. ADAPTATION JVM CHỈ TRONG COMPOSE LAB, GIỮ HAI VERSION 7.17.0 VÀ URL LỖI 9300
+JDK_JAVA_OPTIONS=-XX:-UseContainerSupport (bằng chứng JDK/cgroup và Java launcher được giải thích tại research/report).
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 up -d --wait-timeout 180
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T elasticsearch curl -fsS 'http://localhost:9200/?pretty'
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T elasticsearch curl -fsS 'http://localhost:9200/_cluster/health?pretty'
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 ps -a
+
+06. REPRODUCE + DIAGNOSE KIBANA PORT 9300 (kết quả genuine)
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 logs --no-color --tail=150 kibana
+$ curl --max-time 15 -sS -i http://127.0.0.1:5601/api/status
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T kibana /usr/share/kibana/node/bin/node -e 'const dns=require("dns"),http=require("http");dns.lookup("elasticsearch",(e,a)=>{if(e)throw e;console.log("DNS elasticsearch -> "+a)});for(const port of [9200,9300]){const r=http.get("http://elasticsearch:"+port+"/",s=>{let b="";s.on("data",d=>b+=d);s.on("end",()=>console.log("HTTP "+port+" status="+s.statusCode+" body="+b))});r.setTimeout(5000,()=>r.destroy(new Error("timeout")));r.on("error",e=>console.log("HTTP "+port+" error="+e.message))}'
+$ python3 scripts/resource-snapshot.py
+$ agent-browser --session ss17-0a9d7f1c4f4b --headed --args --ozone-platform=wayland,--class=ss17-browser open http://127.0.0.1:5601
+$ agent-browser --session ss17-0a9d7f1c4f4b snapshot
+
+07. SỬA ĐÚNG DUY NHẤT PORT (9300 → 9200) + RECREATE RIÊNG KIBANA
+$ python3 scripts/correct-port.py
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 config -q
+$ python3 scripts/recreate-kibana.py
+$ python3 scripts/wait-kibana.py
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 logs --no-color --tail=150 kibana
+$ curl -fsS --max-time 15 http://127.0.0.1:5601/api/status | jq '{version: .version.number, overall: .status.overall, elasticsearch: [.status.statuses[] | select(.id | contains("elasticsearch"))]}'
+
+08. BROWSER + SYNTHETIC INDEX + END-TO-END QUERY
+$ agent-browser --session ss17-0a9d7f1c4f4b open http://127.0.0.1:5601/app/home
+$ agent-browser --session ss17-0a9d7f1c4f4b snapshot -i
+$ python3 scripts/seed-demo.py
+Actual UI operation: opened Dev Tools through Kibana navigation; executed `GET rikkei-ss17-bai01-demo-logs/_search`.
+Actual browser response 200 OK, one returned document is saved at `docs/evidence/10-browser-query-success.txt`.
+
+09. FINAL AUTOMATED + RESOURCE VERIFICATION (exit 0)
+$ env VERIFY_DEMO=1 bash scripts/verify-stack.sh
+$ python3 scripts/resource-snapshot.py
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T elasticsearch curl -fsS 'http://localhost:9200/_cluster/health?pretty'
+$ python3 scripts/capture-browser.py homework/session_17/exercise_01/09_kibana_interface_working.png
+$ python3 scripts/capture-browser.py homework/session_17/exercise_01/10_elasticsearch_query_from_kibana.png
+$ python3 scripts/capture-terminal.py docs/evidence/05-primary-error.txt homework/session_17/exercise_01/05_kibana_connection_error_logs.png
+$ python3 scripts/capture-terminal.py docs/evidence/08-status-excerpt.txt homework/session_17/exercise_01/08_kibana_status_healthy.png
+$ python3 scripts/capture-terminal.py docs/evidence/11-resource-excerpt.txt homework/session_17/exercise_01/11_elastic_stack_resource_usage.png
+$ python3 scripts/capture-terminal.py docs/evidence/12-verification.txt homework/session_17/exercise_01/12_elastic_stack_verification.png
+$ agent-browser --session ss17-0a9d7f1c4f4b close
+
+10. STOP/PRESERVE — ĐÃ THỰC THI TRƯỚC NỘP BÀI
+$ python3 scripts/stop-and-preserve.py
+Result: chỉ stop project SS17; giữ container records, volume, network, images và data index;
+tất cả PID ES/Kibana thoát, RAM khả dụng đo lại; không chạy `down -v`, prune, kernel/daemon/global setting.
+
+11. LOCAL AUDIT (đã thực thi; trước GitHub publication)
+$ python3 scripts/audit-submission.py
+
+12. REPRODUCE LẠI BÀI SAU NÀY — illustrative instructions, KHÔNG phải execution của phiên nộp bài:
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 up -d
+$ python3 scripts/wait-kibana.py
+$ VERIFY_DEMO=1 bash scripts/verify-stack.sh
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 stop
+
+Release upload, commit/push, remote visibility, asset checks và final local/remote HEAD verification:
+sẽ được ghi nối tiếp sau khi từng lệnh submission chạy thành công.

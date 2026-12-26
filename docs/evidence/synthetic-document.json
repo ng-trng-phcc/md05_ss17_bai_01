@@ -1,0 +1,6 @@
+{
+  "service": "rikkei-logging-demo",
+  "level": "INFO",
+  "message": "Elasticsearch and Kibana connectivity verified",
+  "@timestamp": "2026-12-26T12:01:49.950773Z"
+}

@@ -1,0 +1,22 @@
+
+# 2026-12-26T11:58:06.995550+00:00
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T elasticsearch curl -fsS 'http://localhost:9200/?pretty'
+{
+  "name" : "f76c7ebeee6f",
+  "cluster_name" : "docker-cluster",
+  "cluster_uuid" : "Glx07MNyS4WQzxFXirdALw",
+  "version" : {
+    "number" : "7.17.0",
+    "build_flavor" : "default",
+    "build_type" : "docker",
+    "build_hash" : "bee86328705acaa9a6daede7140defd4d9ec56bd",
+    "build_date" : "2022-01-28T08:36:04.875279988Z",
+    "build_snapshot" : false,
+    "lucene_version" : "8.11.1",
+    "minimum_wire_compatibility_version" : "6.8.0",
+    "minimum_index_compatibility_version" : "6.0.0-beta1"
+  },
+  "tagline" : "You Know, for Search"
+}
+
+[exit=0]

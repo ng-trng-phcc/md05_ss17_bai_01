@@ -1,0 +1,23 @@
+
+# 2026-12-26T12:02:00.404638+00:00
+$ agent-browser --session ss17-0a9d7f1c4f4b snapshot -i
+- link "Elastic home" [ref=e13]
+- searchbox "Search Elastic" [ref=e17]
+- button "Help menu" [expanded=false, ref=e15]
+- button "Newsfeed menu - all items read" [expanded=false, ref=e16]
+- button "Toggle primary navigation" [expanded=false, ref=e14]
+- button "Default" [expanded=false, ref=e18]
+- navigation "Breadcrumbs" [ref=e7]
+- region "Notification message list" [ref=e1]
+  - button "Dismiss toast" [ref=e2]
+  - checkbox "Don't show again" [checked=false, ref=e8]
+  - LabelText "Don't show again" [ref=e9] clickable [cursor:pointer]
+  - link "Enable security" [ref=e3]
+  - button "Dismiss" [ref=e4]
+- heading "Welcome to Elastic" [level=1, ref=e10]
+- button "Add integrations" [ref=e11]
+- button "Explore on my own" [ref=e12]
+- link "Privacy Statement. External link (opens in a new tab or window)" [ref=e5]
+- link "disable usage data here." [ref=e6]
+
+[exit=0]

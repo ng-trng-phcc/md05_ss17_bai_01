@@ -1,0 +1,16 @@
+
+# 2026-12-26T11:56:01.213973+00:00
+$ bash scripts/docker-lab.sh run --rm --network none --name rikkei-ss17-bai01-jdk-probe -e JDK_JAVA_OPTIONS=-XX:-UseContainerSupport --entrypoint /bin/bash docker.elastic.co/elasticsearch/elasticsearch:7.17.0 -c 'bin/elasticsearch --version; /usr/share/elasticsearch/jdk/bin/java -XshowSettings:system -version'
+NOTE: Picked up JDK_JAVA_OPTIONS: -XX:-UseContainerSupport
+NOTE: Picked up JDK_JAVA_OPTIONS: -XX:-UseContainerSupport
+NOTE: Picked up JDK_JAVA_OPTIONS: -XX:-UseContainerSupport
+NOTE: Picked up JDK_JAVA_OPTIONS: -XX:-UseContainerSupport
+Version: 7.17.0, Build: default/docker/bee86328705acaa9a6daede7140defd4d9ec56bd/2022-01-28T08:36:04.875279988Z, JVM: 17.0.1
+NOTE: Picked up JDK_JAVA_OPTIONS: -XX:-UseContainerSupport
+Operating System Metrics:
+    No metrics available for this platform
+openjdk version "17.0.1" 2021-10-19
+OpenJDK Runtime Environment Temurin-17.0.1+12 (build 17.0.1+12)
+OpenJDK 64-Bit Server VM Temurin-17.0.1+12 (build 17.0.1+12, mixed mode, sharing)
+
+[exit=0]

@@ -1,0 +1,8 @@
+
+# 2026-12-26T11:58:07.017091+00:00
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 ps -a
+NAME                              IMAGE                                                  COMMAND                  SERVICE         CREATED              STATUS                        PORTS
+rikkei-ss17-bai01-elasticsearch   docker.elastic.co/elasticsearch/elasticsearch:7.17.0   "/bin/tini -- /usr/l…"   elasticsearch   About a minute ago   Up About a minute (healthy)   9200/tcp, 9300/tcp
+rikkei-ss17-bai01-kibana          docker.elastic.co/kibana/kibana:7.17.0                 "/bin/tini -- /usr/l…"   kibana          5 minutes ago        Up About a minute             127.0.0.1:5601->5601/tcp
+
+[exit=0]

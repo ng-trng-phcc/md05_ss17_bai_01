@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.runtime/
+__pycache__/
+*.pyc
+data/
+*.tar
+*.tar.gz
+*.qcow2
+*.pem
+*.key

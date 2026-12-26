@@ -1,0 +1,16 @@
+
+# 2026-12-26T11:52:54.124968+00:00
+$ bash -c 'cat docs/legacy/docker-compose.yml; grep -n ELASTICSEARCH_HOSTS docker-compose.yml'
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.0
+    environment:
+      - discovery.type=single-node
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:7.17.0
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9300
+31:      ELASTICSEARCH_HOSTS: "http://elasticsearch:9300"
+
+[exit=0]

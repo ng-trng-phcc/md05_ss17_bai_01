@@ -1,0 +1,13 @@
+
+# 2026-12-26T11:56:25.703391+00:00
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 up -d --wait-timeout 180
+ Container rikkei-ss17-bai01-elasticsearch Recreate 
+ Container rikkei-ss17-bai01-elasticsearch Recreated 
+ Container rikkei-ss17-bai01-elasticsearch Starting 
+ Container rikkei-ss17-bai01-elasticsearch Started 
+ Container rikkei-ss17-bai01-elasticsearch Waiting 
+ Container rikkei-ss17-bai01-elasticsearch Healthy 
+ Container rikkei-ss17-bai01-kibana Starting 
+ Container rikkei-ss17-bai01-kibana Started 
+
+[exit=0]

@@ -1,0 +1,14 @@
+
+# 2026-12-26T11:58:07.013473+00:00
+$ curl --max-time 15 -sS -i http://127.0.0.1:5601/api/status
+HTTP/1.1 503 Service Unavailable
+retry-after: 30
+content-type: text/html; charset=utf-8
+cache-control: private, no-cache, no-store, must-revalidate
+content-length: 30
+Date: Sat, 26 Dec 2026 11:58:07 GMT
+Connection: keep-alive
+Keep-Alive: timeout=120
+
+Kibana server is not ready yet
+[exit=0]

@@ -1,0 +1,59 @@
+
+# 2026-12-26T12:10:15.251660+00:00
+$ python3 scripts/stop-and-preserve.py
+Assignment process PIDs before stop: [43457, 43486, 43810, 48608, 48651]
+               total        used        free      shared  buff/cache   available
+Mem:     16380837888  9777909760  1258172416  1577918464  7270891520  6602928128
+Swap:    17179865088  4274806784 12905058304
+ Container rikkei-ss17-bai01-kibana Stopping 
+ Container rikkei-ss17-bai01-elasticsearch Stopping 
+ Container rikkei-ss17-bai01-kibana Stopped 
+ Container rikkei-ss17-bai01-elasticsearch Stopped 
+NAME                              IMAGE                                                  COMMAND                  SERVICE         CREATED          STATUS                                PORTS
+rikkei-ss17-bai01-elasticsearch   docker.elastic.co/elasticsearch/elasticsearch:7.17.0   "/bin/tini -- /usr/l…"   elasticsearch   13 minutes ago   Exited (143) Less than a second ago   
+rikkei-ss17-bai01-kibana          docker.elastic.co/kibana/kibana:7.17.0                 "/bin/tini -- /usr/l…"   kibana          9 minutes ago    Exited (0) Less than a second ago     
+rikkei-ss17-bai01-elasticsearch State=exited ExitCode=143 Pid=0
+rikkei-ss17-bai01-kibana State=exited ExitCode=0 Pid=0
+All recorded assignment processes exited: PASS (runtime process RSS released)
+               total        used        free      shared  buff/cache   available
+Mem:     16380837888  8108699648  2927591424  1576095744  7268704256  8272138240
+Swap:    17179865088  4274802688 12905062400
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       7.6Gi       2.7Gi       1.5Gi       6.8Gi       7.7Gi
+Swap:           15Gi       4.0Gi        12Gi
+Name=rikkei-ss17-bai01_elasticsearch-data Driver=local Labels={"com.docker.compose.config-hash":"e42a6cf174f351e15364d4f1efcecc4eafad61821bb7bbbb45691893e767cd47","com.docker.compose.project":"rikkei-ss17-bai01","com.docker.compose.version":"5.8.0","com.docker.compose.volume":"elasticsearch-data"}
+Image=[docker.elastic.co/elasticsearch/elasticsearch:7.17.0] Digest=[docker.elastic.co/elasticsearch/elasticsearch@sha256:577b382dda5d05385aea8c7b60dad97e02ff41ca0da54f723151c2aed9ac8f54]
+Image=[docker.elastic.co/kibana/kibana:7.17.0] Digest=[docker.elastic.co/kibana/kibana@sha256:2673a3599185f4ebf363077580064daa817903ccf9fda3ccf6f4fc0abdf0a6eb]
+Name=rikkei-ss17-bai01_elastic-network ID=6829a0790fdeaea453ce33d15220d1e0298a9db47bda21b06a5617c1157b5f0b
+CONTAINER ID   IMAGE                                                  COMMAND                  CREATED          STATUS                                PORTS                       NAMES
+2dd24b5a0bf6   rikkei-ss11-bai02-frontend:latest                      "docker-entrypoint.s…"   4 minutes ago    Up 4 minutes                                                      rikkei-ss11-bai02-frontend
+bda5aa86e6ce   rikkei-ss11-bai02-backend:latest                       "docker-entrypoint.s…"   5 minutes ago    Up 5 minutes                                                      rikkei-ss11-bai02-backend
+d19bc90db5e3   nginx:1.30.9-alpine                                    "/docker-entrypoint.…"   5 minutes ago    Up 5 minutes                          127.0.0.1:18081->80/tcp     rikkei-ss11-bai02-nginx
+704a1c7a9711   docker.elastic.co/kibana/kibana:7.17.0                 "/bin/tini -- /usr/l…"   9 minutes ago    Exited (0) Less than a second ago                                 rikkei-ss17-bai01-kibana
+f76c7ebeee6f   docker.elastic.co/elasticsearch/elasticsearch:7.17.0   "/bin/tini -- /usr/l…"   13 minutes ago   Exited (143) Less than a second ago                               rikkei-ss17-bai01-elasticsearch
+4d88d7b05156   prom/prometheus:v3.5.0                                 "/bin/prometheus --c…"   35 minutes ago   Up 6 minutes                          9090/tcp                    rikkei-ss15-bai01-prometheus
+dce22aba8cd4   grafana/grafana:12.1.0                                 "/run.sh"                37 minutes ago   Up 6 minutes                          127.0.0.1:13015->3000/tcp   rikkei-ss15-bai01-grafana
+b40ab946e712   mcr.microsoft.com/mssql/server:2022-latest             "/opt/mssql/bin/laun…"   3 weeks ago      Up 44 minutes                         127.0.0.1:18103->1433/tcp   mam-flash-mssql
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096            127.0.0.1:13015      0.0.0.0:*    users:(("rootlesskit",pid=6394,fd=57))
+LISTEN 0      511             127.0.0.1:37861      0.0.0.0:*    users:(("code",pid=40664,fd=47))
+LISTEN 0      200             127.0.0.1:5432       0.0.0.0:*    users:(("postgres",pid=1400,fd=7))
+LISTEN 0      2048              0.0.0.0:8080       0.0.0.0:*    users:(("gunicorn",pid=1450,fd=5),("gunicorn",pid=1441,fd=5),("gunicorn",pid=1401,fd=5))
+LISTEN 0      4096            127.0.0.1:8082       0.0.0.0:*    users:(("php",pid=1397,fd=4))
+LISTEN 0      512             127.0.0.1:49374      0.0.0.0:*    users:(("opencode.exe",pid=4857,fd=10))
+LISTEN 0      4096            127.0.0.1:18081      0.0.0.0:*    users:(("rootlesskit",pid=6394,fd=76))
+LISTEN 0      4096            127.0.0.1:18103      0.0.0.0:*    users:(("rootlesskit",pid=6394,fd=11))
+LISTEN 0      100             127.0.0.1:3306       0.0.0.0:*    users:(("mysqld",pid=1390,fd=16))
+LISTEN 0      4096                    *:4533             *:*    users:(("navidrome",pid=1392,fd=19))
+LISTEN 0      50     [::ffff:127.0.0.1]:64120            *:*    users:(("java",pid=40953,fd=44))
+LISTEN 0      50     [::ffff:127.0.0.1]:36451            *:*    users:(("java",pid=40953,fd=9))
+
+Read-only comparison of unrelated baseline containers:
+rikkei-ss15-bai01-prometheus: ID=4d88d7b0515680de9f43de98323473dca9561d1dfeeec220e7fd57e9ebde2d4c State=running OOMKilled=false StartedAt=2026-12-26T12:04:06.318271277Z
+rikkei-ss15-bai01-grafana: ID=dce22aba8cd442654f85b42466e071efefa376df251edcd4cb1fc35d8f574bea State=running OOMKilled=false StartedAt=2026-12-26T12:04:06.495579133Z
+rikkei-ss11-bai01-frontend: baseline ID no longer present (concurrent owner lifecycle; not modified by this script)
+rikkei-ss11-bai01-nginx: baseline ID no longer present (concurrent owner lifecycle; not modified by this script)
+mam-flash-mssql: ID=b40ab946e71261bfa06792de4dd1f64a9e5f8d0128da80d884cb9c2a86177e2b State=running OOMKilled=false StartedAt=2026-12-26T11:25:27.034166912Z
+No down/prune/remove-volume or unrelated mutating command executed.
+
+[exit=0]

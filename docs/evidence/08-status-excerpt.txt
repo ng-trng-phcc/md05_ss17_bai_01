@@ -1,0 +1,26 @@
+
+# 2026-12-26T12:01:49.744107+00:00
+$ bash -c 'curl -fsS --max-time 15 http://127.0.0.1:5601/api/status | jq "{version: .version.number, overall: .status.overall, elasticsearch: [.status.statuses[] | select(.id | contains(\"elasticsearch\"))]}"'
+{
+  "version": "7.17.0",
+  "overall": {
+    "since": "2026-12-26T12:01:49.827Z",
+    "state": "green",
+    "title": "Green",
+    "nickname": "Looking good",
+    "icon": "success",
+    "uiColor": "secondary"
+  },
+  "elasticsearch": [
+    {
+      "id": "core:elasticsearch@7.17.0",
+      "message": "Elasticsearch is available",
+      "since": "2026-12-26T12:01:49.827Z",
+      "state": "green",
+      "icon": "success",
+      "uiColor": "secondary"
+    }
+  ]
+}
+
+[exit=0]

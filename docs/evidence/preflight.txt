@@ -1,0 +1,263 @@
+
+# 2026-12-26T11:51:08.413300+00:00
+$ python3 scripts/preflight.py
+
+$ date --iso-8601=seconds
+2026-12-26T18:51:08+07:00
+EXIT=0
+
+$ cat /etc/os-release
+NAME="openSUSE Tumbleweed"
+# VERSION="20261120"
+ID="opensuse-tumbleweed"
+ID_LIKE="opensuse suse"
+VERSION_ID="20261120"
+PRETTY_NAME="openSUSE Tumbleweed"
+ANSI_COLOR="0;32"
+# CPE 2.3 format, boo#1217921
+CPE_NAME="cpe:2.3:o:opensuse:tumbleweed:20261120:*:*:*:*:*:*:*"
+#CPE 2.2 format
+#CPE_NAME="cpe:/o:opensuse:tumbleweed:20261120"
+BUG_REPORT_URL="https://bugzilla.opensuse.org"
+SUPPORT_URL="https://bugs.opensuse.org"
+HOME_URL="https://www.opensuse.org"
+DOCUMENTATION_URL="https://en.opensuse.org/Portal:Tumbleweed"
+LOGO="distributor-logo-Tumbleweed"
+EXIT=0
+
+$ uname -srmo
+Linux 7.3.5-1-default x86_64 GNU/Linux
+EXIT=0
+
+$ git --version
+git version 2.56.1
+EXIT=0
+
+$ gh --version
+gh version 2.105.0 (2026-11-19)
+https://github.com/cli/cli/releases/tag/v2.105.0
+EXIT=0
+
+$ gh api user --jq .login
+ng-trng-phcc
+EXIT=0
+
+$ docker context ls
+NAME        DESCRIPTION                               DOCKER ENDPOINT               ERROR
+default *   Current DOCKER_HOST based configuration   unix:///var/run/docker.sock   
+EXIT=0
+
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh version
+Client:
+ Version:           29.9.2-ce
+ API version:       1.56
+ Go version:        go1.27.4
+ Git commit:        0367cbeb49
+ Built:             Mon Nov  2 07:57:03 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server:
+ Engine:
+  Version:          29.9.2-ce
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       0367cbeb49
+  Built:            Mon Nov  2 07:57:03 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.2.1_catatonit
+  GitCommit:        
+ rootlesskit:
+  Version:          3.3.0
+  ApiVersion:       1.1.3
+  NetworkDriver:    slirp4netns
+  PortDriver:       builtin
+  StateDir:         /run/user/1000/dockerd-rootless
+ slirp4netns:
+  Version:          1.3.4
+  GitCommit:        unknown
+EXIT=0
+
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh info
+Client:
+ Version:    29.9.2-ce
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  0.38.1
+    Path:     /usr/lib/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  5.8.0
+    Path:     /usr/lib/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 5
+  Running: 5
+  Paused: 0
+  Stopped: 0
+ Images: 9
+ Server Version: 29.9.2-ce
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+  /home/white_ember/.config/cdi
+  /run/user/1000/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: 
+ Security Options:
+  seccomp
+   Profile: builtin
+  rootless
+  cgroupns
+ Kernel Version: 7.3.5-1-default
+ Operating System: openSUSE Tumbleweed
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 12
+ Total Memory: 15.26GiB
+ Name: localhost.localdomain
+ ID: 5fe9262c-f96d-4c9d-90a0-57f510c43ed8
+ Docker Root Dir: /home/white_ember/.local/share/docker
+ Debug Mode: false
+ No Proxy: 127.0.0.1,localhost,::1
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+  EnableUserlandProxy: true
+  UserlandProxyPath: /usr/bin/docker-proxy
+
+WARNING: No memory limit support
+WARNING: No swap limit support
+WARNING: No cpu cfs quota support
+WARNING: No cpu cfs period support
+WARNING: No cpu shares support
+WARNING: No cpuset support
+WARNING: No io.weight support
+WARNING: No io.weight (per device) support
+WARNING: No io.max (rbps) support
+WARNING: No io.max (wbps) support
+WARNING: No io.max (riops) support
+WARNING: No io.max (wiops) support
+EXIT=0
+
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh compose version
+Docker Compose version 5.8.0
+EXIT=0
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       9.9Gi       373Mi       1.8Gi       7.2Gi       5.4Gi
+Swap:           15Gi        63Mi        15Gi
+EXIT=0
+
+$ free -b
+               total        used        free      shared  buff/cache   available
+Mem:     16380837888 10584530944   391770112  1973628928  7754608640  5796306944
+Swap:    17179865088    66764800 17113100288
+EXIT=0
+
+$ df -h /home/white_ember/DevOps-Lab/md05_ss17_bai_01
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p3  460G  131G  328G  29% /home
+EXIT=0
+
+$ uptime
+ 18:51:09  up  0:35,  2 users,  load average: 2.12, 1.49, 1.52
+EXIT=0
+
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh ps --no-trunc
+CONTAINER ID                                                       IMAGE                                        COMMAND                                                                                          CREATED          STATUS              PORTS                       NAMES
+4d88d7b0515680de9f43de98323473dca9561d1dfeeec220e7fd57e9ebde2d4c   prom/prometheus:v3.5.0                       "/bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus"   15 minutes ago   Up 2 minutes        9090/tcp                    rikkei-ss15-bai01-prometheus
+dce22aba8cd442654f85b42466e071efefa376df251edcd4cb1fc35d8f574bea   grafana/grafana:12.1.0                       "/run.sh"                                                                                        17 minutes ago   Up 2 minutes        127.0.0.1:13015->3000/tcp   rikkei-ss15-bai01-grafana
+0562d3b917a1b5d21fbd440858d435abc3256627449bb2ea8bec60cee501136a   rikkei-ss11-bai01-frontend                   "docker-entrypoint.sh node server.js"                                                            24 minutes ago   Up About a minute                               rikkei-ss11-bai01-frontend
+a822cce01dc3a4fde7e026a55fcdf38a49bb32ae936a86f584c03bf64aa0a487   nginx:1.30.9-alpine                          "/docker-entrypoint.sh nginx -g 'daemon off;'"                                                   24 minutes ago   Up 24 minutes       127.0.0.1:18080->80/tcp     rikkei-ss11-bai01-nginx
+b40ab946e71261bfa06792de4dd1f64a9e5f8d0128da80d884cb9c2a86177e2b   mcr.microsoft.com/mssql/server:2022-latest   "/opt/mssql/bin/launch_sqlservr.sh /opt/mssql/bin/sqlservr"                                      3 weeks ago      Up 25 minutes       127.0.0.1:18103->1433/tcp   mam-flash-mssql
+EXIT=0
+
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh stats --no-stream
+CONTAINER ID   NAME                           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O   PIDS
+4d88d7b05156   rikkei-ss15-bai01-prometheus   0.42%     0B / 0B             0.00%     9.72kB / 5.07kB   0B / 0B     17
+dce22aba8cd4   rikkei-ss15-bai01-grafana      0.08%     0B / 0B             0.00%     521kB / 92.3kB    0B / 0B     22
+0562d3b917a1   rikkei-ss11-bai01-frontend     0.00%     0B / 0B             0.00%     85.6MB / 873kB    0B / 0B     7
+a822cce01dc3   rikkei-ss11-bai01-nginx        0.00%     0B / 0B             0.00%     85.6MB / 873kB    0B / 0B     13
+b40ab946e712   mam-flash-mssql                0.85%     0B / 0B             0.00%     1.51MB / 278kB    0B / 0B     231
+EXIT=0
+
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh network ls
+NETWORK ID     NAME                           DRIVER    SCOPE
+fb36edd66e4f   bridge                         bridge    local
+0fe9a76dc1be   host                           host      local
+c5313732970c   mam-flash_default              bridge    local
+f329a9dcbfae   none                           null      local
+f62f31db4e27   rikkei-ss11-bai01_default      bridge    local
+ed92c695426d   rikkei-ss15-bai01_monitoring   bridge    local
+EXIT=0
+
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh volume ls
+DRIVER    VOLUME NAME
+local     0f40a43882a57985cdeade2aaef181890bbfc66ce5cc24eb966f495c49c90281
+local     mam-flash_mssql-data
+local     rikkei-ss15-bai01_grafana-data
+local     rikkei-ss15-bai01_prometheus-data
+EXIT=0
+
+$ ss -ltnp
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:13015      0.0.0.0:*    users:(("rootlesskit",pid=6394,fd=16))
+LISTEN 0      200        127.0.0.1:5432       0.0.0.0:*    users:(("postgres",pid=1400,fd=7))
+LISTEN 0      2048         0.0.0.0:8080       0.0.0.0:*    users:(("gunicorn",pid=1450,fd=5),("gunicorn",pid=1441,fd=5),("gunicorn",pid=1401,fd=5))
+LISTEN 0      4096       127.0.0.1:8082       0.0.0.0:*    users:(("php",pid=1397,fd=4))
+LISTEN 0      512        127.0.0.1:49374      0.0.0.0:*    users:(("opencode.exe",pid=4857,fd=10))
+LISTEN 0      4096       127.0.0.1:18080      0.0.0.0:*    users:(("rootlesskit",pid=6394,fd=14))
+LISTEN 0      4096       127.0.0.1:18103      0.0.0.0:*    users:(("rootlesskit",pid=6394,fd=11))
+LISTEN 0      100        127.0.0.1:3306       0.0.0.0:*    users:(("mysqld",pid=1390,fd=16))
+LISTEN 0      4096               *:4533             *:*    users:(("navidrome",pid=1392,fd=19))
+EXIT=0
+
+$ /usr/sbin/sysctl vm.max_map_count
+vm.max_map_count = 1048576
+EXIT=0
+
+$ cat /proc/pressure/memory
+some avg10=0.03 avg60=0.07 avg300=0.01 total=629466
+full avg10=0.01 avg60=0.05 avg300=0.01 total=597323
+EXIT=0
+
+$ virsh -c qemu:///system list --all
+ Id   Name             State
+---------------------------------
+ -    rikkei-staging   shut off
+
+EXIT=0
+
+$ gh repo view ng-trng-phcc/md05_ss17_bai_01 --json name,visibility,url,defaultBranchRef
+GraphQL: Could not resolve to a Repository with the name 'ng-trng-phcc/md05_ss17_bai_01'. (repository)
+EXIT=1
+
+[exit=0]

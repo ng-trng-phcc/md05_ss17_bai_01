@@ -1,0 +1,20 @@
+
+# 2026-12-26T12:05:03.636514+00:00
+$ bash -c 'bash scripts/docker-lab.sh stats --no-stream rikkei-ss17-bai01-elasticsearch rikkei-ss17-bai01-kibana; bash scripts/docker-lab.sh top rikkei-ss17-bai01-elasticsearch -eo pid,ppid,rss,pcpu,comm; bash scripts/docker-lab.sh top rikkei-ss17-bai01-kibana -eo pid,ppid,rss,pcpu,comm; free -h; cat /proc/pressure/memory'
+CONTAINER ID   NAME                              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O   PIDS
+f76c7ebeee6f   rikkei-ss17-bai01-elasticsearch   0.18%     0B / 0B             0.00%     40MB / 2.19MB     0B / 0B     118
+704a1c7a9711   rikkei-ss17-bai01-kibana          0.83%     0B / 0B             0.00%     2.14MB / 9.05MB   0B / 0B     12
+PID                 PPID                RSS                 %CPU                COMMAND
+43457               43425               1304                0.0                 tini
+43486               43457               1063156             14.0                java
+43810               43486               8380                0.0                 controller
+PID                 PPID                RSS                 %CPU                COMMAND
+48608               48583               1284                0.0                 tini
+48651               48608               550868              11.8                node
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        10Gi       182Mi       1.6Gi       6.7Gi       5.0Gi
+Swap:           15Gi       4.0Gi        12Gi
+some avg10=0.18 avg60=0.03 avg300=0.07 total=3804000
+full avg10=0.18 avg60=0.03 avg300=0.06 total=3509051
+
+[exit=0]

@@ -1,0 +1,6 @@
+
+# 2026-12-26T12:10:15.252582+00:00
+$ agent-browser --session ss17-0a9d7f1c4f4b close
+✓ Browser closed
+
+[exit=0]

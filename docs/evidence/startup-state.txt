@@ -1,0 +1,7 @@
+
+# 2026-12-26T11:54:11.814999+00:00
+$ bash scripts/docker-lab.sh inspect --format '{{.Name}} ID={{.Id}} State={{json .State}} Mounts={{json .Mounts}}' rikkei-ss17-bai01-elasticsearch rikkei-ss17-bai01-kibana
+/rikkei-ss17-bai01-elasticsearch ID=99d1d495b195814d1ae8763bcd90e3a688047ce77df341a19e43f47422e47b56 State={"Dead":false,"Error":"","ExitCode":1,"FinishedAt":"2026-12-26T11:52:44.877527773Z","Health":{"FailingStreak":0,"Log":[],"Status":"unhealthy"},"OOMKilled":false,"Paused":false,"Pid":0,"Restarting":false,"Running":false,"StartedAt":"2026-12-26T11:52:43.602156587Z","Status":"exited"} Mounts=[{"Destination":"/usr/share/elasticsearch/data","Driver":"local","Mode":"rw","Name":"rikkei-ss17-bai01_elasticsearch-data","Propagation":"","RW":true,"Source":"/home/white_ember/.local/share/docker/volumes/rikkei-ss17-bai01_elasticsearch-data/_data","Type":"volume"}]
+/rikkei-ss17-bai01-kibana ID=cce494487cee466f2d0cfed95a9ae6f850ce16f29e53df9ddc0321ae63f88da9 State={"Dead":false,"Error":"","ExitCode":0,"FinishedAt":"0001-01-01T00:00:00Z","OOMKilled":false,"Paused":false,"Pid":0,"Restarting":false,"Running":false,"StartedAt":"0001-01-01T00:00:00Z","Status":"created"} Mounts=[]
+
+[exit=0]

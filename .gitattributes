@@ -1,0 +1,3 @@
+# Preserve authentic CLI output byte-for-byte; Docker/curl render progress/status padding.
+docs/evidence/*.txt -whitespace
+*.png binary

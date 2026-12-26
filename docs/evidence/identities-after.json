@@ -1,0 +1,27 @@
+[
+  {
+    "name": "rikkei-ss17-bai01-elasticsearch",
+    "id": "f76c7ebeee6f188bdac8e7799dd3ccf41e60fee6a91c650ec9430cb80e54a6d0",
+    "mounts": [
+      {
+        "Type": "volume",
+        "Name": "rikkei-ss17-bai01_elasticsearch-data",
+        "Source": "/home/white_ember/.local/share/docker/volumes/rikkei-ss17-bai01_elasticsearch-data/_data",
+        "Destination": "/usr/share/elasticsearch/data",
+        "Driver": "local",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": ""
+      }
+    ],
+    "elasticsearch_hosts": []
+  },
+  {
+    "name": "rikkei-ss17-bai01-kibana",
+    "id": "704a1c7a97116c17e9efbedd65179302aadccd2fe56445555e80f110a899b445",
+    "mounts": [],
+    "elasticsearch_hosts": [
+      "ELASTICSEARCH_HOSTS=http://elasticsearch:9200"
+    ]
+  }
+]

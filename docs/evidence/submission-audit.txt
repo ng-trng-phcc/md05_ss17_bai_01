@@ -1,0 +1,21 @@
+
+# 2026-12-26T12:13:05.140726+00:00
+$ python3 scripts/audit-submission.py
+PNG decode PASS: 01_incorrect_elasticsearch_port.png 2518x1344 SHA256=9ac4a6c4dba91c02303ef3efadfcc8e1739669269d16a4ea0ad996e30ac34225
+PNG decode PASS: 02_elastic_stack_containers.png 2518x1344 SHA256=7f78b204317ae28a8b767be2ea793c6ec94f4b8899708c3210d270e0d1ad338d
+PNG decode PASS: 03_elasticsearch_http_api.png 2518x1344 SHA256=75e8e9362bf725aec5030ee1b471afd5bc6f8cbc885bbbcc7614b75dad2635ee
+PNG decode PASS: 04_kibana_not_ready.png 2518x1344 SHA256=2f426ea12e10eb9353c7c01eae7f12aebcc1aa8023f253b1eb6f9b5660dd2a55
+PNG decode PASS: 05_kibana_connection_error_logs.png 2518x1344 SHA256=1c029030409d46e7bf6a0ebb6ae9529171f9e552921e94109c17143a4c361d6f
+PNG decode PASS: 06_corrected_elasticsearch_hosts.png 2518x1344 SHA256=b42083eeac1fbf266f14fb61faa40517aae6894f60867966d1dd8540ee762d18
+PNG decode PASS: 07_kibana_recreated.png 2518x1344 SHA256=69772c6c15efe8dc3df3aa88ae6a76717206b8605bbf73ddee58e2824413b092
+PNG decode PASS: 08_kibana_status_healthy.png 2518x1344 SHA256=9fd43751207e93d2e0097508d8dd4105a56bb091f00b4f429ba69341b5fcec29
+PNG decode PASS: 09_kibana_interface_working.png 2518x1344 SHA256=3f2fa10cb00bcdf1854e16cfb49a08bc51681f368c139a15b1b24f10dac3b0f2
+PNG decode PASS: 10_elasticsearch_query_from_kibana.png 2518x1344 SHA256=d71de8e72a82210647efea03e80dc2280d1f7b2a389fec339837165fca74804d
+PNG decode PASS: 11_elastic_stack_resource_usage.png 2518x1344 SHA256=2a48ed07042d440bd2b8747043c00bd2dbd9066d5356d8138f0fd32967a5d2f4
+PNG decode PASS: 12_elastic_stack_verification.png 2518x1344 SHA256=b376e77267e2f29d4e9995c68bd40f48cbbdceec2ef04c318df131c1ee90ba13
+Sensitive-information / artifact audit: PASS (86 files checked; no secret-shaped matches)
+Script syntax / README Compose consistency / Compose syntax / recorded live verification: PASS
+Screenshot visual review is separate: 12 images reviewed for correct content and no credentials.
+Optional regression helper: syntax checked only, not executed in submission session.
+
+[exit=0]

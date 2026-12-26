@@ -1,0 +1,85 @@
+
+# 2026-12-26T12:01:49.726238+00:00
+$ python3 scripts/seed-demo.py
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T elasticsearch curl -fsS --max-time 15 -X PUT http://localhost:9200/rikkei-ss17-bai01-demo-logs -H "Content-Type: application/json" --data-binary "{\"settings\": {\"number_of_shards\": 1, \"number_of_replicas\": 0}, \"mappings\": {\"properties\": {\"@timestamp\": {\"type\": \"date\"}}}}"
+{
+  "acknowledged": true,
+  "shards_acknowledged": true,
+  "index": "rikkei-ss17-bai01-demo-logs"
+}
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T elasticsearch curl -fsS --max-time 15 -X PUT http://localhost:9200/rikkei-ss17-bai01-demo-logs/_doc/connectivity-proof?refresh=wait_for -H "Content-Type: application/json" --data-binary "{\"service\": \"rikkei-logging-demo\", \"level\": \"INFO\", \"message\": \"Elasticsearch and Kibana connectivity verified\", \"@timestamp\": \"2026-12-26T12:01:49.950773Z\"}"
+{
+  "_index": "rikkei-ss17-bai01-demo-logs",
+  "_type": "_doc",
+  "_id": "connectivity-proof",
+  "_version": 1,
+  "result": "created",
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "failed": 0
+  },
+  "_seq_no": 0,
+  "_primary_term": 1
+}
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T elasticsearch curl -fsS --max-time 15 -X GET http://localhost:9200/rikkei-ss17-bai01-demo-logs/_doc/connectivity-proof
+{
+  "_index": "rikkei-ss17-bai01-demo-logs",
+  "_type": "_doc",
+  "_id": "connectivity-proof",
+  "_version": 1,
+  "_seq_no": 0,
+  "_primary_term": 1,
+  "found": true,
+  "_source": {
+    "service": "rikkei-logging-demo",
+    "level": "INFO",
+    "message": "Elasticsearch and Kibana connectivity verified",
+    "@timestamp": "2026-12-26T12:01:49.950773Z"
+  }
+}
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T elasticsearch curl -fsS --max-time 15 -X GET http://localhost:9200/rikkei-ss17-bai01-demo-logs/_count
+{
+  "count": 1,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  }
+}
+$ bash /home/white_ember/DevOps-Lab/md05_ss17_bai_01/scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T elasticsearch curl -fsS --max-time 15 -X GET http://localhost:9200/rikkei-ss17-bai01-demo-logs/_search?pretty
+{
+  "took": 1,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 1,
+      "relation": "eq"
+    },
+    "max_score": 1.0,
+    "hits": [
+      {
+        "_index": "rikkei-ss17-bai01-demo-logs",
+        "_type": "_doc",
+        "_id": "connectivity-proof",
+        "_score": 1.0,
+        "_source": {
+          "service": "rikkei-logging-demo",
+          "level": "INFO",
+          "message": "Elasticsearch and Kibana connectivity verified",
+          "@timestamp": "2026-12-26T12:01:49.950773Z"
+        }
+      }
+    ]
+  }
+}
+Synthetic index creation / indexing / retrieval / count=1: PASS
+
+[exit=0]

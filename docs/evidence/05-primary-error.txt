@@ -1,0 +1,6 @@
+
+# 2026-12-26T12:02:00.411066+00:00
+$ grep 'Unable to retrieve version' docs/evidence/05-kibana-fault-logs.txt
+rikkei-ss17-bai01-kibana  | {"type":"log","@timestamp":"2026-12-26T11:56:48+00:00","tags":["error","elasticsearch-service"],"pid":7,"message":"Unable to retrieve version information from Elasticsearch nodes. Parse Error: Expected HTTP/"}
+
+[exit=0]

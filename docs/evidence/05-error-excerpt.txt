@@ -1,0 +1,45 @@
+
+# 2026-12-26T12:00:01.319386+00:00
+$ bash -c 'grep "Unable to retrieve version" docs/evidence/05-kibana-fault-logs.txt; cat docs/evidence/04-kibana-http-failure.txt; cat docs/evidence/dns-and-http.txt'
+rikkei-ss17-bai01-kibana  | {"type":"log","@timestamp":"2026-12-26T11:56:48+00:00","tags":["error","elasticsearch-service"],"pid":7,"message":"Unable to retrieve version information from Elasticsearch nodes. Parse Error: Expected HTTP/"}
+
+# 2026-12-26T11:58:07.013473+00:00
+$ curl --max-time 15 -sS -i http://127.0.0.1:5601/api/status
+HTTP/1.1 503 Service Unavailable
+retry-after: 30
+content-type: text/html; charset=utf-8
+cache-control: private, no-cache, no-store, must-revalidate
+content-length: 30
+Date: Sat, 26 Dec 2026 11:58:07 GMT
+Connection: keep-alive
+Keep-Alive: timeout=120
+
+Kibana server is not ready yet
+[exit=0]
+
+# 2026-12-26T11:58:23.341808+00:00
+$ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 exec -T kibana /usr/share/kibana/node/bin/node -e 'const dns=require("dns"),http=require("http");dns.lookup("elasticsearch",(e,a)=>{if(e)throw e;console.log("DNS elasticsearch -> "+a)});for(const port of [9200,9300]){const r=http.get("http://elasticsearch:"+port+"/",s=>{let b="";s.on("data",d=>b+=d);s.on("end",()=>console.log("HTTP "+port+" status="+s.statusCode+" body="+b))});r.setTimeout(5000,()=>r.destroy(new Error("timeout")));r.on("error",e=>console.log("HTTP "+port+" error="+e.message))}'
+DNS elasticsearch -> 172.21.0.2
+HTTP 9300 error=Parse Error: Expected HTTP/
+HTTP 9200 status=200 body={
+  "name" : "f76c7ebeee6f",
+  "cluster_name" : "docker-cluster",
+  "cluster_uuid" : "Glx07MNyS4WQzxFXirdALw",
+  "version" : {
+    "number" : "7.17.0",
+    "build_flavor" : "default",
+    "build_type" : "docker",
+    "build_hash" : "bee86328705acaa9a6daede7140defd4d9ec56bd",
+    "build_date" : "2022-01-28T08:36:04.875279988Z",
+    "build_snapshot" : false,
+    "lucene_version" : "8.11.1",
+    "minimum_wire_compatibility_version" : "6.8.0",
+    "minimum_index_compatibility_version" : "6.0.0-beta1"
+  },
+  "tagline" : "You Know, for Search"
+}
+
+
+[exit=0]
+
+[exit=0]

@@ -1,0 +1,17 @@
+
+# 2026-12-26T12:00:37.780813+00:00
+$ python3 scripts/recreate-kibana.py
+ Container rikkei-ss17-bai01-kibana Recreate 
+ Container rikkei-ss17-bai01-kibana Recreated 
+ Container rikkei-ss17-bai01-kibana Starting 
+ Container rikkei-ss17-bai01-kibana Started 
+rikkei-ss17-bai01-elasticsearch:
+  BEFORE f76c7ebeee6f188bdac8e7799dd3ccf41e60fee6a91c650ec9430cb80e54a6d0
+  AFTER  f76c7ebeee6f188bdac8e7799dd3ccf41e60fee6a91c650ec9430cb80e54a6d0
+rikkei-ss17-bai01-kibana:
+  BEFORE cce494487cee466f2d0cfed95a9ae6f850ce16f29e53df9ddc0321ae63f88da9
+  AFTER  704a1c7a97116c17e9efbedd65179302aadccd2fe56445555e80f110a899b445
+Elasticsearch ID unchanged: PASS; data volume unchanged: PASS
+Kibana ID changed: PASS; effective ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+
+[exit=0]

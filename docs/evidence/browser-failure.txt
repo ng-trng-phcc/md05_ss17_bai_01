@@ -1,0 +1,9 @@
+
+# 2026-12-26T11:58:23.338773+00:00
+$ agent-browser --session ss17-0a9d7f1c4f4b --headed --args --ozone-platform=wayland,--class=ss17-browser open http://127.0.0.1:5601
+⚠ Chrome 158.0.8127.91 is behind the current stable release 159.0.8154.112, which fixes 754 CVEs (CVE-2026-141680, CVE-2026-141681, CVE-2026-141682, +751 more). Update the browser; for agent-browser's Chrome, run `agent-browser install`.
+[agent-browser] launched browser
+✓ 
+  http://127.0.0.1:5601/
+
+[exit=0]

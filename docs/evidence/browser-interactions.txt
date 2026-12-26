@@ -1,0 +1,6 @@
+
+# 2026-12-26T12:02:11.293002+00:00
+$ agent-browser --session ss17-0a9d7f1c4f4b click @e12
+✗ Element '@e12' is covered by <div.euiGlobalToastList.euiGlobalToastList--right> at its click point, so the input would land on that element instead. Dismiss or interact with the covering element first (it is often a dialog, banner, or sticky header).
+
+[exit=1]

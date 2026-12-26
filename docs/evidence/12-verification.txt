@@ -1,0 +1,16 @@
+
+# 2026-12-26T12:02:00.409158+00:00
+$ env VERIFY_DEMO=1 bash scripts/verify-stack.sh
+Docker Compose configuration: PASS
+elasticsearch container state / isolation: PASS
+kibana container state / isolation: PASS
+Elasticsearch HTTP API / version 7.17.0: PASS
+Elasticsearch cluster health: PASS (green)
+Kibana Elasticsearch URL: PASS
+Elasticsearch service DNS: PASS (172.21.0.2)
+Internal Elasticsearch HTTP connectivity: PASS
+Kibana readiness / version 7.17.0: PASS (green)
+Elasticsearch integration via Kibana Console API: PASS (1 synthetic document)
+Overall verification: PASS
+
+[exit=0]

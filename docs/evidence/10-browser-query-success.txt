@@ -1,0 +1,158 @@
+
+# 2026-12-26T12:04:29.634354+00:00
+$ agent-browser --session ss17-0a9d7f1c4f4b read
+D
+
+- Dev Tools
+
+ConsoleSearch ProfilerGrok Debugger
+
+Painless Lab
+
+Beta
+
+# Console
+
+HistorySettingsHelp
+
+200 - OK
+
+23 ms
+
+Dev Tools Console
+
+Press Enter to start editing.
+
+When you’re done, press Escape to stop editing.
+
+1
+
+GET rikkei-ss17-bai01-demo-logs/_search
+
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+Dev Tools Console output
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20
+
+21
+
+22
+
+23
+
+24
+
+25
+
+26
+
+27
+
+28
+
+29
+
+30
+
+{
+
+"took" : 1,
+
+"timed_out" : false,
+
+"_shards" : {
+
+"total" : 1,
+
+"successful" : 1,
+
+"skipped" : 0,
+
+"failed" : 0
+
+},
+
+"hits" : {
+
+"total" : {
+
+"value" : 1,
+
+"relation" : "eq"
+
+},
+
+"max_score" : 1.0,
+
+"hits" : [
+
+{
+
+"_index" : "rikkei-ss17-bai01-demo-logs",
+
+"_type" : "_doc",
+
+"_id" : "connectivity-proof",
+
+"_score" : 1.0,
+
+"_source" : {
+
+"service" : "rikkei-logging-demo",
+
+"level" : "INFO",
+
+"message" : "Elasticsearch and Kibana connectivity verified",
+
+"@timestamp" : "2026-12-26T12:01:49.950773Z"
+
+}
+
+}
+
+]
+
+}
+
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+[exit=0]

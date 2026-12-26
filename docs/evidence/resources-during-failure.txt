@@ -1,0 +1,33 @@
+
+# 2026-12-26T11:58:07.023699+00:00
+$ python3 scripts/resource-snapshot.py
+UTC: 2026-12-26T11:58:07.089483+00:00
+CONTAINER ID   NAME                              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O   PIDS
+f76c7ebeee6f   rikkei-ss17-bai01-elasticsearch   14.55%    0B / 0B             0.00%     34.5MB / 119kB    0B / 0B     88
+cce494487cee   rikkei-ss17-bai01-kibana          3.37%     0B / 0B             0.00%     49.2kB / 81.3kB   0B / 0B     12
+
+NOTE: Docker cgroup memory controller unavailable; 0B is NOT real memory usage.
+rikkei-ss17-bai01-elasticsearch state: {"Status": "running", "Running": true, "Paused": false, "Restarting": false, "OOMKilled": false, "Dead": false, "Pid": 43457, "ExitCode": 0, "Error": "", "StartedAt": "2026-12-26T11:56:25.925806548Z", "FinishedAt": "0001-01-01T00:00:00Z", "Health": {"Status": "healthy", "FailingStreak": 0, "Log": [{"Start": "2026-12-26T18:57:26.484665845+07:00", "End": "2026-12-26T18:57:26.5297273+07:00", "ExitCode": 0, "Output": ""}, {"Start": "2026-12-26T18:57:36.530378453+07:00", "End": "2026-12-26T18:57:36.599152337+07:00", "ExitCode": 0, "Output": ""}, {"Start": "2026-12-26T18:57:46.600059434+07:00", "End": "2026-12-26T18:57:46.664429389+07:00", "ExitCode": 0, "Output": ""}, {"Start": "2026-12-26T18:57:56.665651081+07:00", "End": "2026-12-26T18:57:56.752976855+07:00", "ExitCode": 0, "Output": ""}, {"Start": "2026-12-26T18:58:06.754007178+07:00", "End": "2026-12-26T18:58:06.805424079+07:00", "ExitCode": 0, "Output": ""}]}}
+PID                 PPID                RSS                 %CPU                COMMAND
+43457               43425               1304                0.0                 tini
+43486               43457               922688              41.5                java
+43810               43486               8864                0.0                 controller
+Process RSS sum: 932856 KiB = 910.99 MiB (not cgroup working set)
+rikkei-ss17-bai01-kibana state: {"Status": "running", "Running": true, "Paused": false, "Restarting": false, "OOMKilled": false, "Dead": false, "Pid": 43981, "ExitCode": 0, "Error": "", "StartedAt": "2026-12-26T11:56:36.600776014Z", "FinishedAt": "0001-01-01T00:00:00Z"}
+PID                 PPID                RSS                 %CPU                COMMAND
+43981               43954               1280                0.0                 tini
+44028               43981               482088              17.7                node
+Process RSS sum: 483368 KiB = 472.04 MiB (not cgroup working set)
+Combined process RSS sum: 1416224 KiB = 1383.03 MiB
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       9.5Gi       1.7Gi       1.9Gi       6.3Gi       5.8Gi
+Swap:           15Gi       4.2Gi        11Gi
+               total        used        free      shared  buff/cache   available
+Mem:     16380837888 10187878400  1844727808  2020892672  6811987968  6192959488
+Swap:    17179865088  4513234944 12666630144
+ 18:58:08  up  0:42,  2 users,  load average: 1.77, 1.94, 1.77
+some avg10=0.00 avg60=0.36 avg300=0.41 total=3600119
+full avg10=0.00 avg60=0.32 avg300=0.35 total=3312757
+
+
+[exit=0]

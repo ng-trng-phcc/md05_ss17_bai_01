@@ -1,0 +1,8 @@
+
+# 2026-12-26T12:01:49.741962+00:00
+$ agent-browser --session ss17-0a9d7f1c4f4b open http://127.0.0.1:5601/app/home
+[agent-browser] launched browser
+✓ Elastic
+  http://127.0.0.1:5601/app/home
+
+[exit=0]
