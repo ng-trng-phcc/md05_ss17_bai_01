@@ -42,3 +42,4 @@ Ngày 26/12/2026; API/container measurements trước khi dừng stack. Sau khi 
 - [Demo index](evidence/seed-demo.txt), [Dev Tools output](evidence/10-browser-query-success.txt)
 - [Automated verification](evidence/12-verification.txt), [resource measurements](evidence/11-resources-ready.txt)
 - [Screenshot manifest / SHA-256](evidence/SHA256SUMS)
+- GitHub publication / tag / per-asset remote checks: `evidence/github-release-verification.txt`.

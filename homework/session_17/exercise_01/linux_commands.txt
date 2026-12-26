@@ -81,5 +81,24 @@ $ python3 scripts/wait-kibana.py
 $ VERIFY_DEMO=1 bash scripts/verify-stack.sh
 $ bash scripts/docker-lab.sh compose -p rikkei-ss17-bai01 stop
 
-Release upload, commit/push, remote visibility, asset checks và final local/remote HEAD verification:
-sẽ được ghi nối tiếp sau khi từng lệnh submission chạy thành công.
+11. GITHUB PUBLIC REPOSITORY — lệnh thực tế đã chạy (output trong docs/evidence/github-create-push.txt):
+$ gh repo create ng-trng-phcc/md05_ss17_bai_01 --public --source=. --remote=origin --push
+$ gh api repos/ng-trng-phcc/md05_ss17_bai_01 --jq '{full_name,private,html_url,default_branch}'
+$ git fetch origin main
+$ git rev-parse HEAD
+$ git rev-parse origin/main
+$ gh repo view ng-trng-phcc/md05_ss17_bai_01 --json url,visibility,defaultBranchRef
+
+12. GITHUB RELEASE + FINAL REMOTE CHECK:
+$ python3 scripts/publish-release.py
+Helper xác nhận repo public, branch clean, local/remote SHA giống nhau; tạo hoặc giữ tag annotated,
+push tag, publish đúng 18 asset, kiểm tra GitHub REST tag SHA, remote asset names/sizes và public HTTP HEAD.
+Release notes được sinh từ SHA thực; outcome/error được ghi trong docs/evidence/github-release-verification.txt.
+
+# 2026-12-26T12:16:40.454980+00:00
+$ gh repo create ng-trng-phcc/md05_ss17_bai_01 --public --source=. --remote=origin --push
+# Exit status: 0; output: docs/evidence/github-create-push.txt
+
+# 2026-12-26T12:21:32.065158+00:00
+$ python3 scripts/publish-release.py
+# Exit status: 1; output: docs/evidence/github-release-verification.txt
