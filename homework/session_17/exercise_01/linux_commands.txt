@@ -91,9 +91,10 @@ $ gh repo view ng-trng-phcc/md05_ss17_bai_01 --json url,visibility,defaultBranch
 
 12. GITHUB RELEASE + FINAL REMOTE CHECK:
 $ python3 scripts/publish-release.py
-Helper xác nhận repo public, branch clean, local/remote SHA giống nhau; tạo hoặc giữ tag annotated,
+Helper xác nhận repo public, main đã push, clean worktree; tạo hoặc giữ tag annotated,
 push tag, publish đúng 18 asset, kiểm tra GitHub REST tag SHA, remote asset names/sizes và public HTTP HEAD.
-Release notes được sinh từ SHA thực; outcome/error được ghi trong docs/evidence/github-release-verification.txt.
+Release notes sinh từ SHA thật. Command stdout lưu bên ngoài repo để helper có thể xác nhận clean tree; remote API
+được đọc trực tiếp và cũng được kiểm tra lại sau lệnh. Nếu helper thất bại thì không claim đã phát hành.
 
 # 2026-12-26T12:16:40.454980+00:00
 $ gh repo create ng-trng-phcc/md05_ss17_bai_01 --public --source=. --remote=origin --push

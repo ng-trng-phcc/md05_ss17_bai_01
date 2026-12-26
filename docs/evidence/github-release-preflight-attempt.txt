@@ -1,0 +1,3 @@
+
+# 2026-12-26T12:21:32.065158+00:00
+Release preflight attempt stopped before tag creation because the local tree contained the pending submission ledger/helper/evidence changes. No Release/tag was created by this attempt. The files were committed and the helper will be rerun against clean, matching local/remote main.
